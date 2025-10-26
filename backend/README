@@ -1,0 +1,358 @@
+# Payment Microservice Backend
+
+A robust payment microservice built with Node.js, Express, TypeScript, and Prisma, featuring Stripe integration for payment processing.
+
+## Table of Contents
+
+- [Setup](#setup)
+- [Project Structure](#project-structure)
+- [API Endpoints](#api-endpoints)
+- [Stripe Integration Setup & Testing](#stripe-integration-setup--testing-guide)
+
+## Setup
+
+1. Install dependencies:
+```bash
+cd backend
+npm install
+```
+
+2. Set up environment variables:
+```bash
+cp .env.example .env
+```
+
+3. Update the `.env` file with your configuration:
+```env
+DATABASE_URL="postgresql://<user>:<password>@127.0.0.1:5432/payments"
+PORT=3000
+# Stripe / PayPal keys
+STRIPE_API_KEY=sk_test_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+PAYPAL_CLIENT_ID=...
+PAYPAL_CLIENT_SECRET=...
+PAYPAL_MODE=sandbox
+FRONTEND_URL=http://localhost:5173
+```
+
+
+## Project Structure
+
+```
+backend/
+├── config/           # Configuration files
+├── controllers/      # Request handlers
+├── data/            # Static data (plans, etc.)
+├── db/              # Database configuration
+├── middlewares/     # Custom middleware
+├── models/          # Data models and DTOs
+├── prisma/          # Database schema and migrations
+├── repositories/    # Data access layer
+├── routes/          # API routes
+├── services/        # Business logic
+├── utils/           # Utility functions
+└── tests/           # Test files
+```
+
+## API Endpoints
+
+### User Management
+
+#### Create User
+- **POST** `/api/users`
+- **Description**: Create a new user
+- **Access**: Public
+```json
+// Request
+{
+  "email": "user@example.com",
+  "name": "John Doe",
+  "plan": "free"
+}
+
+// Response (201)
+{
+  "success": true,
+  "data": {
+    "id": "user_123",
+    "email": "user@example.com",
+    "name": "John Doe",
+    "plan": "free",
+    "createdAt": "2025-10-26T10:00:00Z",
+    "updatedAt": "2025-10-26T10:00:00Z"
+  }
+}
+```
+
+#### Get All Users
+- **GET** `/api/users`
+- **Description**: Retrieve all users
+- **Access**: Private
+```json
+// Response (200)
+{
+  "success": true,
+  "data": [
+    {
+      "id": "user_123",
+      "email": "user@example.com",
+      "name": "John Doe",
+      "plan": "free",
+      "createdAt": "2025-10-26T10:00:00Z",
+      "updatedAt": "2025-10-26T10:00:00Z"
+    }
+  ]
+}
+```
+
+#### Get User by ID
+- **GET** `/api/users/:id`
+- **Description**: Retrieve a specific user
+- **Access**: Private
+```json
+// Response (200)
+{
+  "success": true,
+  "data": {
+    "id": "user_123",
+    "email": "user@example.com",
+    "name": "John Doe",
+    "plan": "free",
+    "createdAt": "2025-10-26T10:00:00Z",
+    "updatedAt": "2025-10-26T10:00:00Z"
+  }
+}
+```
+
+#### Update User
+- **PUT** `/api/users/:id`
+- **Description**: Update user information
+- **Access**: Private
+```json
+// Request
+{
+  "name": "Jane Doe",
+  "plan": "pro"
+}
+
+// Response (200)
+{
+  "success": true,
+  "data": {
+    "id": "user_123",
+    "email": "user@example.com",
+    "name": "Jane Doe",
+    "plan": "pro",
+    "createdAt": "2025-10-26T10:00:00Z",
+    "updatedAt": "2025-10-26T10:00:00Z"
+  }
+}
+```
+
+#### Delete User
+- **DELETE** `/api/users/:id`
+- **Description**: Delete a user
+- **Access**: Private
+```json
+// Response (200)
+{
+  "success": true,
+  "data": {
+    "id": "user_123",
+    "email": "user@example.com",
+    "name": "Jane Doe",
+    "plan": "pro"
+  }
+}
+```
+
+### Plans
+
+#### Get All Plans
+- **GET** `/api/plans`
+- **Description**: Retrieve all available subscription plans
+- **Access**: Public
+```json
+// Response (200)
+{
+  "success": true,
+  "data": [
+    {
+      "id": "free",
+      "name": "Free",
+      "description": "Perfect for getting started",
+      "price": 0,
+      "currency": "usd",
+      "interval": "month",
+      "features": [...],
+      "limits": {...}
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "description": "For professionals and small teams",
+      "price": 29,
+      "currency": "usd",
+      "interval": "month",
+      "features": [...],
+      "limits": {...}
+    }
+  ]
+}
+```
+
+#### Get Plan by ID
+- **GET** `/api/plans/:id`
+- **Description**: Retrieve a specific plan
+- **Access**: Public
+```json
+// Response (200)
+{
+  "success": true,
+  "data": {
+    "id": "pro",
+    "name": "Pro",
+    "description": "For professionals and small teams",
+    "price": 29,
+    "currency": "usd",
+    "interval": "month",
+    "features": [...],
+    "limits": {...}
+  }
+}
+```
+
+# Stripe Integration Setup & Testing Guide
+
+## 1. Installation
+
+```bash
+cd backend
+npm install stripe @types/stripe
+```
+
+## 2. Environment Variables Setup
+
+Add to your `.env` file:
+
+```env
+# Stripe Configuration
+STRIPE_API_KEY=sk_test_your_stripe_secret_key
+STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret
+```
+
+### Getting Your Stripe Keys
+
+1. Go to [Stripe Dashboard](https://dashboard.stripe.com/)
+2. Click **Developers** → **API keys**
+3. Copy your **Secret key** (starts with `sk_test_`)
+4. Copy your **Publishable key** (starts with `pk_test_`)
+
+## 3. Testing Webhooks Locally
+
+### Install Stripe CLI
+
+```bash
+follow this link -> https://docs.stripe.com/stripe-cli/install?install-method=apt
+```
+
+### Authenticate Stripe CLI
+
+```bash
+stripe login
+```
+
+### Forward Webhooks to Local Server
+
+```bash
+
+stripe listen --forward-to http://localhost:3000/api/payment/webhook/stripe
+```
+
+The CLI will output a webhook signing secret starting with `whsec_`. Add this to your `.env` file:
+
+```env
+STRIPE_WEBHOOK_SECRET=whsec_xxxxxxxxxxxxx
+```
+
+## 4. Testing Payment Flow
+
+### Step 1: Create a Checkout Session
+
+```bash
+curl -X POST http://localhost:4000/api/payment/create-checkout-session \
+  -H "Content-Type: application/json" \
+  -d '{
+    "userId": "your-user-id",
+    "planId": "pro",
+    "provider": "stripe"
+  }'
+```
+
+Response:
+```json
+{
+  "success": true,
+  "data": {
+    "sessionId": "cs_test_xxxxx",
+    "url": "https://checkout.stripe.com/c/pay/cs_test_xxxxx",
+    "provider": "stripe"
+  }
+}
+```
+
+### Step 2: Complete Payment
+
+1. Open the `url` from the response in your browser
+2. Use Stripe test card numbers:
+   - **Success**: `4242 4242 4242 4242`
+   - **Decline**: `4000 0000 0000 0002`
+   - **3D Secure**: `4000 0025 0000 3155`
+3. Use any future expiry date (e.g., `12/34`)
+4. Use any 3-digit CVC (e.g., `123`)
+5. Use any ZIP code (e.g., `12345`)
+
+### Step 3: Verify Webhook Events
+
+Watch your Stripe CLI terminal for webhook events:
+
+```
+✔ Received event: checkout.session.completed
+✔ Received event: payment_intent.succeeded
+```
+
+Check your backend logs to see the webhook processing.
+
+## 5. Testing Webhook Events Manually
+
+### Trigger Test Events
+
+```bash
+# Test successful checkout
+stripe trigger checkout.session.completed
+
+# Test failed payment
+stripe trigger payment_intent.payment_failed
+
+# Test subscription cancellation
+stripe trigger customer.subscription.deleted
+```
+
+## 6. Common Stripe Test Cards
+
+| Card Number | Description |
+|-------------|-------------|
+| 4242 4242 4242 4242 | Successful payment |
+| 4000 0000 0000 0002 | Card declined |
+| 4000 0000 0000 9995 | Insufficient funds |
+| 4000 0025 0000 3155 | Requires 3D Secure authentication |
+| 4000 0000 0000 0341 | Card attached to customer |
+
+## 7. Webhook Event Types Handled
+
+Our implementation handles the following Stripe events:
+
+1. **checkout.session.completed** - User completed checkout
+2. **payment_intent.succeeded** - Payment processed successfully
+3. **payment_intent.payment_failed** - Payment failed
+4. **customer.subscription.updated** - Subscription
