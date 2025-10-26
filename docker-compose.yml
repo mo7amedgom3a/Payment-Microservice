@@ -34,8 +34,7 @@ services:
       DATABASE_URL: postgresql://postgres:2003@db:5432/payments
       PORT: 3000
       NODE_ENV: production
-      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
-      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
+
       FRONTEND_URL: http://localhost:5173
     command: >
       sh -c "
