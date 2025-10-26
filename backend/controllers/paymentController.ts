@@ -203,7 +203,7 @@ export class PaymentController {
         provider: 'stripe',
         planId,
         status: 'active',
-        endDate: null, // Will be set based on billing cycle
+        endDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days from now as default
       });
 
       // Create payment record
@@ -320,13 +320,12 @@ export class PaymentController {
   ): Promise<void> {
     logger.info(`Invoice payment succeeded: ${invoice.id}`);
 
-    if (!invoice.subscription) return;
+    const subscriptionId = invoice.lines.data[0]?.subscription;
+    if (!subscriptionId) return;
 
-    const stripeSubscription = await stripeService.retrieveSubscription(
-      invoice.subscription as string
-    );
-
-    const { userId } = stripeSubscription.metadata || {};
+      const stripeSubscription = await stripeService.retrieveSubscription(
+      subscriptionId.toString()
+    );    const { userId } = stripeSubscription.metadata || {};
     if (!userId) return;
 
     // Find subscription
@@ -352,10 +351,11 @@ export class PaymentController {
   ): Promise<void> {
     logger.warn(`Invoice payment failed: ${invoice.id}`);
 
-    if (!invoice.subscription) return;
+    const subscriptionId = invoice.lines.data[0]?.subscription;
+    if (!subscriptionId) return;
 
     const stripeSubscription = await stripeService.retrieveSubscription(
-      invoice.subscription as string
+      subscriptionId.toString()
     );
 
     const { userId } = stripeSubscription.metadata || {};

@@ -41,5 +41,16 @@ services:
       echo '🚀 Starting application...' &&
       npm start
       "
+  # frontend service
+  frontend:
+    build: ./frontend
+    container_name: payment_frontend  
+    restart: always
+    depends_on:
+      - app
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:3000
 volumes:
   pgdata:

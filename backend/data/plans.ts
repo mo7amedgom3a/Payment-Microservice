@@ -73,6 +73,30 @@ export const PLANS: Record<string, Plan> = {
     },
    
   },
+  business: {
+    id: 'business',
+    name: 'Business',
+    description: 'For growing teams and businesses',
+    price: 59,
+    currency: 'usd',
+    interval: 'month',
+    features: [
+      { name: 'All Pro features', included: true },
+      { name: 'Up to 50 users', included: true },
+      { name: 'Unlimited projects', included: true },
+      { name: 'Advanced analytics', included: true },
+      { name: 'Priority email support', included: true },
+      { name: 'API access', included: true },
+      { name: 'Custom integrations', included: true },
+      { name: 'Dedicated support', included: false },
+    ],
+    limits: {
+      users: 50,
+      projects: 'unlimited',
+      storage: '200 GB',
+      apiCalls: 200000,
+    },
+  },
   enterprise: {
     id: 'enterprise',
     name: 'Enterprise',

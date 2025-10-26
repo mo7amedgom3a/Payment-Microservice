@@ -150,3 +150,121 @@
 {"level":"info","message":"Fetching all plans","service":"payment-service","timestamp":"2025-10-26 13:33:50"}
 {"level":"info","message":"GET /api/payment/session/cs_test_b1YSz6A6adugX2mYwrEgM35E0YIPFf2fAllgIX6YE1gJlsCQgoiNOprF1U","service":"payment-service","timestamp":"2025-10-26 13:36:35"}
 {"level":"info","message":"Retrieving Stripe session: cs_test_b1YSz6A6adugX2mYwrEgM35E0YIPFf2fAllgIX6YE1gJlsCQgoiNOprF1U","service":"payment-service","timestamp":"2025-10-26 13:36:35"}
+{"level":"info","message":"SIGINT signal received. Closing server gracefully...","service":"payment-service","timestamp":"2025-10-26 13:56:55"}
+{"level":"info","message":"HTTP server closed","service":"payment-service","timestamp":"2025-10-26 13:56:55"}
+{"level":"info","message":"SIGINT signal received. Closing server gracefully...","service":"payment-service","timestamp":"2025-10-26 13:56:56"}
+{"level":"info","message":"HTTP server closed","service":"payment-service","timestamp":"2025-10-26 13:56:56"}
+{"level":"info","message":"Database disconnected","service":"payment-service","timestamp":"2025-10-26 13:56:56"}
+{"level":"info","message":"✅ Stripe service initialized","service":"payment-service","timestamp":"2025-10-26 14:15:15"}
+{"level":"info","message":"✅ Database connected successfully","service":"payment-service","timestamp":"2025-10-26 14:15:16"}
+{"level":"info","message":"🚀 Server running on port 3000","service":"payment-service","timestamp":"2025-10-26 14:15:16"}
+{"level":"info","message":"📝 Environment: development","service":"payment-service","timestamp":"2025-10-26 14:15:16"}
+{"level":"info","message":"GET /api/plans","service":"payment-service","timestamp":"2025-10-26 14:29:09"}
+{"level":"info","message":"Fetching all plans","service":"payment-service","timestamp":"2025-10-26 14:29:09"}
+{"level":"info","message":"GET /api/plans","service":"payment-service","timestamp":"2025-10-26 14:30:10"}
+{"level":"info","message":"Fetching all plans","service":"payment-service","timestamp":"2025-10-26 14:30:10"}
+{"level":"info","message":"GET /api/plans","service":"payment-service","timestamp":"2025-10-26 14:30:44"}
+{"level":"info","message":"Fetching all plans","service":"payment-service","timestamp":"2025-10-26 14:30:44"}
+{"level":"info","message":"GET /api/plans","service":"payment-service","timestamp":"2025-10-26 14:32:29"}
+{"level":"info","message":"Fetching all plans","service":"payment-service","timestamp":"2025-10-26 14:32:29"}
+{"level":"info","message":"GET /api/plans","service":"payment-service","timestamp":"2025-10-26 14:34:03"}
+{"level":"info","message":"Fetching all plans","service":"payment-service","timestamp":"2025-10-26 14:34:03"}
+{"level":"info","message":"POST /api/payment/create-checkout-session","service":"payment-service","timestamp":"2025-10-26 14:39:37"}
+{"level":"info","message":"POST /api/payment/create-checkout-session","service":"payment-service","timestamp":"2025-10-26 14:39:51"}
+{"level":"info","message":"GET /api/plans","service":"payment-service","timestamp":"2025-10-26 14:44:20"}
+{"level":"info","message":"Fetching all plans","service":"payment-service","timestamp":"2025-10-26 14:44:20"}
+{"level":"info","message":"POST /api/payment/create-checkout-session","service":"payment-service","timestamp":"2025-10-26 14:45:17"}
+{"level":"info","message":"POST /api/payment/create-checkout-session","service":"payment-service","timestamp":"2025-10-26 14:45:31"}
+{"level":"info","message":"GET /api/plans","service":"payment-service","timestamp":"2025-10-26 14:46:08"}
+{"level":"info","message":"Fetching all plans","service":"payment-service","timestamp":"2025-10-26 14:46:08"}
+{"level":"info","message":"GET /api/plans","service":"payment-service","timestamp":"2025-10-26 14:46:37"}
+{"level":"info","message":"Fetching all plans","service":"payment-service","timestamp":"2025-10-26 14:46:37"}
+{"level":"info","message":"GET /api/plans","service":"payment-service","timestamp":"2025-10-26 14:50:42"}
+{"level":"info","message":"Fetching all plans","service":"payment-service","timestamp":"2025-10-26 14:50:42"}
+{"level":"info","message":"POST /api/users","service":"payment-service","timestamp":"2025-10-26 14:51:15"}
+{"level":"info","message":"User created: e842d4dc-ba1d-4740-ac64-c0014dc01c84","service":"payment-service","timestamp":"2025-10-26 14:51:15"}
+{"level":"info","message":"POST /api/payment/create-checkout-session","service":"payment-service","timestamp":"2025-10-26 14:51:15"}
+{"level":"info","message":"Creating Stripe checkout session for user e842d4dc-ba1d-4740-ac64-c0014dc01c84, plan pro","service":"payment-service","timestamp":"2025-10-26 14:51:15"}
+{"level":"info","message":"Stripe checkout session created: cs_test_b1ZtfhKgCFLiH636n9vonjVabHQEe3tbuuj0NSYNDq2xqO3JzAeE2N2alQ","service":"payment-service","timestamp":"2025-10-26 14:51:16"}
+{"level":"info","message":"Checkout session created for user e842d4dc-ba1d-4740-ac64-c0014dc01c84: cs_test_b1ZtfhKgCFLiH636n9vonjVabHQEe3tbuuj0NSYNDq2xqO3JzAeE2N2alQ","service":"payment-service","timestamp":"2025-10-26 14:51:16"}
+{"level":"info","message":"POST /api/payment/webhook/stripe","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"Webhook verified: charge.succeeded","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"Processing webhook event: charge.succeeded","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"Unhandled event type: charge.succeeded","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"POST /api/payment/webhook/stripe","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"Webhook verified: checkout.session.completed","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"Processing webhook event: checkout.session.completed","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"Checkout completed for user e842d4dc-ba1d-4740-ac64-c0014dc01c84, plan pro","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"POST /api/payment/webhook/stripe","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"Webhook verified: payment_method.attached","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"Processing webhook event: payment_method.attached","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"Unhandled event type: payment_method.attached","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"POST /api/payment/webhook/stripe","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"Webhook verified: customer.created","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"Processing webhook event: customer.created","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"Unhandled event type: customer.created","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"POST /api/payment/webhook/stripe","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"Webhook verified: customer.updated","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"Processing webhook event: customer.updated","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"Unhandled event type: customer.updated","service":"payment-service","timestamp":"2025-10-26 14:52:39"}
+{"level":"info","message":"POST /api/payment/webhook/stripe","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Webhook verified: customer.subscription.created","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Processing webhook event: customer.subscription.created","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Unhandled event type: customer.subscription.created","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"POST /api/payment/webhook/stripe","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Webhook verified: customer.subscription.updated","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Processing webhook event: customer.subscription.updated","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Subscription updated for user e842d4dc-ba1d-4740-ac64-c0014dc01c84","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"POST /api/payment/webhook/stripe","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Webhook verified: payment_intent.succeeded","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Processing webhook event: payment_intent.succeeded","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Payment succeeded: pi_3SMSUy30xpAsiRo20MSsD8AG","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"POST /api/payment/webhook/stripe","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Webhook verified: payment_intent.created","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Processing webhook event: payment_intent.created","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Unhandled event type: payment_intent.created","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"POST /api/payment/webhook/stripe","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Webhook verified: invoice.created","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Processing webhook event: invoice.created","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Unhandled event type: invoice.created","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"POST /api/payment/webhook/stripe","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Webhook verified: invoice.finalized","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Processing webhook event: invoice.finalized","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Unhandled event type: invoice.finalized","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"POST /api/payment/webhook/stripe","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Webhook verified: invoice.updated","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Processing webhook event: invoice.updated","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Unhandled event type: invoice.updated","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"error","message":"Subscription not found in database","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"POST /api/payment/webhook/stripe","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Webhook verified: invoice.paid","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Processing webhook event: invoice.paid","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Unhandled event type: invoice.paid","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"POST /api/payment/webhook/stripe","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Webhook verified: invoice.payment_succeeded","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Processing webhook event: invoice.payment_succeeded","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Invoice payment succeeded: in_1SMSUx30xpAsiRo2EtFBOXMG","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"Subscription activated for user e842d4dc-ba1d-4740-ac64-c0014dc01c84","service":"payment-service","timestamp":"2025-10-26 14:52:40"}
+{"level":"info","message":"POST /api/payment/webhook/stripe","service":"payment-service","timestamp":"2025-10-26 14:53:41"}
+{"level":"info","message":"Webhook verified: invoice_payment.paid","service":"payment-service","timestamp":"2025-10-26 14:53:41"}
+{"level":"info","message":"Processing webhook event: invoice_payment.paid","service":"payment-service","timestamp":"2025-10-26 14:53:41"}
+{"level":"info","message":"Unhandled event type: invoice_payment.paid","service":"payment-service","timestamp":"2025-10-26 14:53:41"}
+{"level":"info","message":"GET /api/payment/session/cs_test_b1ZtfhKgCFLiH636n9vonjVabHQEe3tbuuj0NSYNDq2xqO3JzAeE2N2alQ","service":"payment-service","timestamp":"2025-10-26 14:55:28"}
+{"level":"info","message":"Retrieving Stripe session: cs_test_b1ZtfhKgCFLiH636n9vonjVabHQEe3tbuuj0NSYNDq2xqO3JzAeE2N2alQ","service":"payment-service","timestamp":"2025-10-26 14:55:28"}
+{"level":"info","message":"GET /api/payment/session/cs_test_b1ZtfhKgCFLiH636n9vonjVabHQEe3tbuuj0NSYNDq2xqO3JzAeE2N2alQ","service":"payment-service","timestamp":"2025-10-26 14:59:08"}
+{"level":"info","message":"Retrieving Stripe session: cs_test_b1ZtfhKgCFLiH636n9vonjVabHQEe3tbuuj0NSYNDq2xqO3JzAeE2N2alQ","service":"payment-service","timestamp":"2025-10-26 14:59:08"}
+{"level":"info","message":"GET /api/payment/session/cs_test_b1ZtfhKgCFLiH636n9vonjVabHQEe3tbuuj0NSYNDq2xqO3JzAeE2N2alQ","service":"payment-service","timestamp":"2025-10-26 14:59:10"}
+{"level":"info","message":"Retrieving Stripe session: cs_test_b1ZtfhKgCFLiH636n9vonjVabHQEe3tbuuj0NSYNDq2xqO3JzAeE2N2alQ","service":"payment-service","timestamp":"2025-10-26 14:59:10"}
+{"level":"info","message":"GET /api/plans","service":"payment-service","timestamp":"2025-10-26 14:59:22"}
+{"level":"info","message":"Fetching all plans","service":"payment-service","timestamp":"2025-10-26 14:59:22"}
+{"level":"info","message":"GET /api/plans","service":"payment-service","timestamp":"2025-10-26 15:00:04"}
+{"level":"info","message":"Fetching all plans","service":"payment-service","timestamp":"2025-10-26 15:00:04"}
+{"level":"info","message":"SIGTERM signal received. Closing server gracefully...","service":"payment-service","timestamp":"2025-10-26 15:19:58"}
+{"level":"info","message":"HTTP server closed","service":"payment-service","timestamp":"2025-10-26 15:19:58"}
+{"level":"info","message":"Database disconnected","service":"payment-service","timestamp":"2025-10-26 15:19:59"}
+{"level":"info","message":"✅ Stripe service initialized","service":"payment-service","timestamp":"2025-10-26 15:20:49"}
+{"level":"info","message":"✅ Database connected successfully","service":"payment-service","timestamp":"2025-10-26 15:20:51"}
+{"level":"info","message":"🚀 Server running on port 3000","service":"payment-service","timestamp":"2025-10-26 15:20:51"}
+{"level":"info","message":"📝 Environment: development","service":"payment-service","timestamp":"2025-10-26 15:20:51"}
+{"level":"info","message":"GET /api/plans","service":"payment-service","timestamp":"2025-10-26 15:21:05"}
+{"level":"info","message":"Fetching all plans","service":"payment-service","timestamp":"2025-10-26 15:21:05"}

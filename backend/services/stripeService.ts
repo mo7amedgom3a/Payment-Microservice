@@ -13,7 +13,7 @@ export class StripeService {
     }
 
     this.stripe = new Stripe(config.stripe.apiKey, {
-      apiVersion: '2024-10-28.acacia',
+      apiVersion: '2025-09-30.clover',
       typescript: true,
     });
 
@@ -52,7 +52,7 @@ export class StripeService {
       logger.info(`Creating Stripe checkout session for user ${userId}, plan ${planId}`);
 
       // Create checkout session
-      const session = await this.stripe.checkout.sessions.create({
+      const sessionParams: Stripe.Checkout.SessionCreateParams = {
         payment_method_types: ['card'],
         line_items: [
           {
@@ -76,7 +76,7 @@ export class StripeService {
         mode: 'subscription',
         success_url: successUrl,
         cancel_url: cancelUrl,
-        customer_email: customerEmail,
+        ...(customerEmail && { customer_email: customerEmail }),
         client_reference_id: userId,
         metadata: {
           userId,
@@ -91,7 +91,9 @@ export class StripeService {
         },
         allow_promotion_codes: true,
         billing_address_collection: 'auto',
-      });
+      };
+
+      const session = await this.stripe.checkout.sessions.create(sessionParams);
 
       logger.info(`Stripe checkout session created: ${session.id}`);
 

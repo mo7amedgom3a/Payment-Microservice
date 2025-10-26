@@ -53,7 +53,10 @@ class UserController {
   getUserById = asyncHandler(
     async (req: Request, res: Response, next: NextFunction) => {
       const { id } = req.params;
-      const user = await userService.getUserById(id as string);
+      if (!id) {
+        throw new AppError('User ID is required', 400);
+      }
+      const user = await userService.getUserById(id);
 
       if (!user) {
         throw new AppError('User not found', 404);
@@ -81,6 +84,9 @@ class UserController {
       }
 
       const { id } = req.params;
+      if (!id) {
+        throw new AppError('User ID is required', 400);
+      }
       const { email, name, plan } = req.body;
       
       const user = await userService.updateUser(id, { email, name, plan });
@@ -105,6 +111,9 @@ class UserController {
   deleteUser = asyncHandler(
     async (req: Request, res: Response, next: NextFunction) => {
       const { id } = req.params;
+      if (!id) {
+        throw new AppError('User ID is required', 400);
+      }
       const user = await userService.deleteUser(id);
 
       if (!user) {
