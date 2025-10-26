@@ -23,3 +23,9 @@
 {"level":"info","message":"SIGINT signal received. Closing server gracefully...","service":"payment-service","timestamp":"2025-10-26 05:13:17"}
 {"level":"info","message":"HTTP server closed","service":"payment-service","timestamp":"2025-10-26 05:13:17"}
 {"level":"info","message":"Database disconnected","service":"payment-service","timestamp":"2025-10-26 05:13:17"}
+{"level":"info","message":"✅ Database connected successfully","service":"payment-service","timestamp":"2025-10-26 06:02:59"}
+{"level":"info","message":"🚀 Server running on port 3000","service":"payment-service","timestamp":"2025-10-26 06:02:59"}
+{"level":"info","message":"📝 Environment: development","service":"payment-service","timestamp":"2025-10-26 06:02:59"}
+{"level":"info","message":"GET /api/plans","service":"payment-service","timestamp":"2025-10-26 06:03:32"}
+{"level":"info","message":"Fetching all plans","service":"payment-service","timestamp":"2025-10-26 06:03:32"}
+{"level":"info","message":"GET /favicon.ico","service":"payment-service","timestamp":"2025-10-26 06:03:33"}

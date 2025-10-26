@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import config from './config/index.js';
 import healthRoutes from './routes/healthRoutes.js';
+import planRoutes from './routes/planRoutes.js';
 import { errorHandler, notFound } from './middlewares/errorHandler.js';
 import { logger } from './utils/logger.js';
 
@@ -26,6 +27,7 @@ app.use((req: Request, _res: Response, next) => {
 
 // Health check routes
 app.use('/api', healthRoutes);
+app.use('/api/plans', planRoutes);
 
 // Root route
 app.get('/', (_req: Request, res: Response) => {
