@@ -1,0 +1,241 @@
+# Payment and Subscription Microservice
+
+## Overview
+
+This project implements a Payment and Subscription Microservice that powers the pricing page of a SaaS website, similar to Flowscape Pro. The service provides subscription plans (Free, Pro, Enterprise), integrates with Stripe and PayPal for payments, and manages user subscriptions through a PostgreSQL database using Prisma ORM.
+
+It includes endpoints for:
+
+- Creating and managing checkout sessions
+- Handling webhooks for payment confirmation
+- Returning pricing plans and subscription status
+- Storing and updating payment information in the database
+
+## Architecture Overview
+
+Frontend (React or Next.js) communicates with the Backend (Express.js). The Backend connects to Stripe and PayPal APIs for payments and updates user subscription data in PostgreSQL. Webhook events from Stripe or PayPal are used to confirm payments and activate user plans.
+
+### Backend Responsibilities
+
+- Serve available plans to the frontend
+- Create payment sessions for Stripe and PayPal
+- Verify webhooks and update the database
+- Provide subscription status to the frontend
+
+## Folder Structure
+
+### Backend Structure
+
+```
+backend/
+├── src/
+│   ├── app.ts                 # Main application entry point
+│   ├── config/
+│   │   └── index.ts          # Configuration management
+│   ├── controllers/
+│   │   └── index.ts          # Request handlers for API endpoints
+│   ├── db/
+│   │   └── index.ts          # Database connection setup
+│   ├── middlewares/
+│   │   ├── auth.ts           # Authentication middleware
+│   │   └── errorHandler.ts   # Error handling middleware
+│   ├── models/
+│   │   └── index.ts          # Data models and interfaces
+│   ├── repositories/
+│   │   └── index.ts          # Database access layer
+│   ├── routes/
+│   │   ├── paymentRoutes.ts  # Payment-related routes
+│   │   ├── userRoutes.ts     # User management routes
+│   │   └── healthRoutes.ts   # Health check routes
+│   ├── services/
+│   │   └── index.ts          # Business logic layer
+│   └── utils/
+│       └── index.ts          # Utility functions
+├── prisma/
+│   ├── schema.prisma         # Database schema definition
+│   └── seed.ts              # Database seeding script
+├── tests/
+│   ├── setup.ts             # Test configuration
+│   └── **/*.test.ts         # Test files
+├── uploads/                 # File upload directory
+├── logs/                    # Application logs
+├── package.json             # Dependencies and scripts
+├── jest.config.js          # Testing configuration
+├── Dockerfile              # Docker image configuration
+├── docker-compose.yml      # Multi-container setup
+├── .env.example            # Environment variables template
+└── app.js                  # Compiled JavaScript entry point
+```
+
+### Frontend Structure
+
+```
+frontend/
+├── src/
+│   ├── components/
+│   │   ├── ui/              # Reusable UI components
+│   │   ├── Features.tsx     # Features section component
+│   │   ├── Footer.tsx       # Footer component
+│   │   ├── Hero.tsx         # Hero section component
+│   │   ├── Navigation.tsx   # Navigation component
+│   │   ├── Pricing.tsx      # Pricing section component
+│   │   └── PricingCard.tsx  # Individual pricing card component
+│   ├── hooks/
+│   │   ├── use-mobile.tsx   # Mobile detection hook
+│   │   └── use-toast.ts     # Toast notification hook
+│   ├── lib/
+│   │   └── utils.ts         # Utility functions
+│   ├── pages/
+│   │   ├── Index.tsx        # Main landing page
+│   │   └── NotFound.tsx     # 404 error page
+│   ├── App.tsx              # Main application component
+│   ├── App.css              # Application styles
+│   ├── index.css            # Global styles
+│   ├── main.tsx             # Application entry point
+│   └── vite-env.d.ts       # Vite type definitions
+├── public/
+│   ├── favicon.ico          # Site favicon
+│   ├── placeholder.svg      # Placeholder image
+│   └── robots.txt           # SEO robots file
+├── package.json             # Dependencies and scripts
+├── vite.config.ts          # Vite configuration
+├── tailwind.config.ts      # Tailwind CSS configuration
+├── tsconfig.json           # TypeScript configuration
+└── index.html              # HTML template
+```
+
+## User Flow
+
+1. User visits the pricing page
+2. Selects a plan such as "Pro" or "Enterprise"
+3. Chooses a payment provider (Stripe or PayPal)
+4. The frontend calls the backend endpoint `/api/payment/create-checkout-session`
+5. The backend creates a session via the provider SDK
+6. The backend returns a checkout URL
+7. The frontend redirects the user to complete payment
+8. Stripe or PayPal notifies the backend through a webhook
+9. The backend verifies the payment and updates the user's subscription status in the database
+
+## Technologies
+
+- **Frontend**: React or Next.js
+- **Backend**: Node.js / TypeScript Express.js
+- **Database**: PostgreSQL + Prisma ORM
+- **Payments**: Stripe + PayPal
+- **Containerization**: Docker & Docker Compose
+
+
+## Workflow
+
+## Main API Endpoints
+
+### GET /api/plans
+Returns available subscription plans such as Free, Pro, and Enterprise.
+
+### POST /api/payment/create-checkout-session
+Creates a payment session with the chosen provider.
+
+**Request body:**
+```json
+{
+  "plan_id": "pro",
+  "user_id": "123",
+  "provider": "stripe"
+}
+```
+
+The response contains a checkout URL to redirect the user to Stripe or PayPal.
+
+### POST /api/payment/webhook
+Receives payment event notifications from Stripe or PayPal, verifies them, and updates the database accordingly.
+
+## Payment Integration
+
+### Stripe Integration
+
+- The backend uses the Stripe Node SDK to create checkout sessions
+- It sets metadata to include user ID and plan ID
+- After payment, Stripe calls the webhook to confirm success
+
+### PayPal Integration
+
+- The backend uses the PayPal Checkout SDK to create orders
+- The service returns an approval URL for the frontend to redirect the user
+- After the payment, PayPal calls the webhook endpoint for confirmation
+
+## Frontend Integration
+
+The pricing page lists available plans and provides "Pay with Stripe" or "Pay with PayPal" buttons. When the user selects a plan, the frontend calls the backend API to get a checkout URL and redirects the user there to complete payment.
+
+## Docker Setup
+
+Docker Compose file includes:
+
+- Backend service
+- PostgreSQL database
+- Optional frontend service
+
+### Example Environment Variables
+
+```env
+PORT=4000
+DATABASE_URL=postgresql://user:password@db:5432/payments?schema=public
+STRIPE_API_KEY=sk_test_...
+PAYPAL_CLIENT_ID=...
+PAYPAL_CLIENT_SECRET=...
+```
+
+## Setup Instructions
+
+1. Clone the repository
+2. Create the `.env` file with the correct keys
+3. Run Docker Compose: `docker-compose up --build`
+4. Access the backend at `http://localhost:4000`
+
+## Development Commands
+
+### Backend
+```bash
+# Install dependencies
+npm install
+
+# Run in development mode
+npm run dev
+
+# Build for production
+npm run build
+
+# Run tests
+npm test
+
+# Run database migrations
+npm run prisma:migrate
+
+# Seed database
+npm run prisma:seed
+```
+
+### Frontend
+```bash
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Run tests
+npm test
+```
+
+## Database Schema
+
+The database includes the following main entities:
+
+- **Users**: User information and authentication
+- **Payments**: Payment transactions and status
+- **Payment Methods**: Stored payment methods for users
+- **Subscriptions**: User subscription plans and status
+

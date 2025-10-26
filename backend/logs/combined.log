@@ -1,0 +1,25 @@
+{"level":"info","message":"✅ Database connected successfully","service":"payment-service","timestamp":"2025-10-26 05:06:07"}
+{"level":"info","message":"🚀 Server running on port 3000","service":"payment-service","timestamp":"2025-10-26 05:06:07"}
+{"level":"info","message":"📝 Environment: development","service":"payment-service","timestamp":"2025-10-26 05:06:07"}
+{"level":"info","message":"GET /api/health","service":"payment-service","timestamp":"2025-10-26 05:06:17"}
+{"level":"info","message":"GET /api/health","service":"payment-service","timestamp":"2025-10-26 05:06:22"}
+{"level":"info","message":"GET /","service":"payment-service","timestamp":"2025-10-26 05:06:27"}
+{"level":"info","message":"SIGTERM signal received. Closing server gracefully...","service":"payment-service","timestamp":"2025-10-26 05:06:30"}
+{"level":"info","message":"✅ Database connected successfully","service":"payment-service","timestamp":"2025-10-26 05:07:09"}
+{"level":"info","message":"🚀 Server running on port 3000","service":"payment-service","timestamp":"2025-10-26 05:07:09"}
+{"level":"info","message":"📝 Environment: development","service":"payment-service","timestamp":"2025-10-26 05:07:09"}
+{"level":"info","message":"SIGTERM signal received. Closing server gracefully...","service":"payment-service","timestamp":"2025-10-26 05:07:44"}
+{"level":"info","message":"✅ Database connected successfully","service":"payment-service","timestamp":"2025-10-26 05:07:52"}
+{"level":"info","message":"🚀 Server running on port 3000","service":"payment-service","timestamp":"2025-10-26 05:07:52"}
+{"level":"info","message":"📝 Environment: development","service":"payment-service","timestamp":"2025-10-26 05:07:52"}
+{"level":"info","message":"GET /api","service":"payment-service","timestamp":"2025-10-26 05:08:25"}
+{"level":"info","message":"GET /favicon.ico","service":"payment-service","timestamp":"2025-10-26 05:08:26"}
+{"level":"info","message":"GET /","service":"payment-service","timestamp":"2025-10-26 05:08:38"}
+{"level":"info","message":"GET /favicon.ico","service":"payment-service","timestamp":"2025-10-26 05:08:39"}
+{"level":"info","message":"GET /api/health","service":"payment-service","timestamp":"2025-10-26 05:09:01"}
+{"level":"info","message":"GET /favicon.ico","service":"payment-service","timestamp":"2025-10-26 05:09:02"}
+{"level":"info","message":"SIGINT signal received. Closing server gracefully...","service":"payment-service","timestamp":"2025-10-26 05:13:17"}
+{"level":"info","message":"HTTP server closed","service":"payment-service","timestamp":"2025-10-26 05:13:17"}
+{"level":"info","message":"SIGINT signal received. Closing server gracefully...","service":"payment-service","timestamp":"2025-10-26 05:13:17"}
+{"level":"info","message":"HTTP server closed","service":"payment-service","timestamp":"2025-10-26 05:13:17"}
+{"level":"info","message":"Database disconnected","service":"payment-service","timestamp":"2025-10-26 05:13:17"}
