@@ -9,6 +9,7 @@ import Index from "./pages/Index";
 import PaymentSuccess from './pages/PaymentSuccess';
 import PaymentCanceled from './pages/PaymentCanceled';
 import NotFound from "./pages/NotFound";
+import Dashboard from "./pages/Dashboard";
 import './App.css';
 
 const queryClient = new QueryClient({
@@ -30,6 +31,7 @@ function App() {
             <main className="flex-grow">
               <Routes>
                 <Route path="/" element={<Index />} />
+                <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/payment/success" element={<PaymentSuccess />} />
                 <Route path="/payment/canceled" element={<PaymentCanceled />} />
                 <Route path="*" element={<NotFound />} />
